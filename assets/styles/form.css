@@ -1,0 +1,87 @@
+ 
+
+    /* Conteneur du formulaire */
+.form-container {
+  background: rgb(4, 133, 219);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+   font-size: 20px; 
+   width: 1000px;
+  height: 800px; 
+  place-self: center;
+}
+
+
+/* Labels et inputs générés par Symfony */
+.form-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+   font-size: 30px
+  
+ 
+}
+.form-container h2 {
+    font-size: 2.5rem;
+    color: #0703d1;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+    text-align: center;
+}
+ 
+
+.form-container input {
+     width: 650px;
+  height: 60px; 
+  
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+  font-size: 40px; 
+}
+
+.form-container input:focus {
+  border-color: #007BFF;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Bouton */
+.form-container .btn {
+  width: 250px;
+  height: 60px; 
+  padding: 12px;
+  background-color: #3cff00;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: background 0.3s;
+ align-items: center;
+  justify-content: center;
+  
+}
+.form-container .my-form {
+  width: 30px;
+  height: 30px; 
+}
+
+.form-container .btn:hover {
+  background-color: #0056b3;
+}
+.checkbox   {
+   
+   font-size: 30px;
+}
+#remember-me
+ {
+  width: 20px;
+  height: 20px; 
+   
+}

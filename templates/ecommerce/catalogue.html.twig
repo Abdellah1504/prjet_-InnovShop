@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue des produits{% endblock %}
+
+{% block body %}
+<br> <br> <br> <br> <br><br> <br>
+    <h1> Catalogue des Produits Innovants</h1>
+
+    <div class="products-grid">
+        {# Parcourt tous les produits passés depuis le contrôleur #}
+        {% for produit in produits %}
+            <div class="product">
+                <div class="image-wrapper">
+                    {# Affiche l'image du produit #}
+                    <img src="{{ produit.getImage() }}" alt="{{ produit.getNomProduit() }}">
+                </div>
+
+                <div class="info">
+                    {# Nom et description du produit #}
+                    <h2>{{ produit.getNomProduit() }}</h2>
+                    <p>{{ produit.getDescription() }}</p>
+                    <p class="price">{{ produit.getPrix() }} €</p>
+
+                    {# 
+                        Bouton pour ajouter le produit au panier
+                        - Appelle la route 'ajouter_panier' définie dans PanierController
+                        - Passe l'ID du produit pour l'ajouter à la session
+                    #}
+                    <form action="{{ path('ajouter_panier', {'id': produit.id}) }}" method="POST">
+                         {# Génère un token CSRF unique pour ce produit #}
+                         <input type="hidden" name="_token" value="{{ csrf_token('panier' ~ produit.id) }}">
+                         <button type="submit" class="btn-panier">🛒 Ajouter au panier</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            {# Message si aucun produit n'est disponible #}
+            <p>Aucun produit disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+

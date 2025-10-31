@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier{% endblock %}
+
+{% block body %}
+    <h1>🛒 Mon panier</h1>
+
+    {# Vérifie si le panier est vide #}
+    {% if panier is empty %}
+        <p>Votre panier est vide.</p>
+        <a href="{{ path('catalogue') }}">Continuer vos achats</a>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Prix unitaire</th>
+                    <th>Sous-total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {# Initialise le total général à 0 #}
+                {% set total = 0 %}
+
+                {# Parcourt chaque produit du panier : id et quantité #}
+                {% for id, qty in panier %}
+                    {# Récupère le produit correspondant depuis produitsMap #}
+                    {% set produit = produitsMap[id] ?? null %}
+
+                    {% if produit %}
+                        {# Calcule le sous-total du produit #}
+                        {% set subtotal = produit.getPrix() * qty %}
+
+                        <tr>
+                            <td>
+                                {# Affiche l'image du produit et son nom #}
+                                <img src="{{ produit.getImage() }}" alt="{{ produit.getNomProduit() }}" style="width:50px;height:50px;">
+                                {{ produit.getNomProduit() }}
+                            </td>
+                            <td>{{ qty }}</td>
+                            <td>{{ produit.getPrix() }} €</td>
+                            <td>{{ subtotal }} €</td>
+                            <td>
+                                {# Lien pour supprimer ce produit du panier #}
+                                <a href="{{ path('supprimer_produit_panier', {'id': id}) }}">Supprimer</a>
+                            </td>
+                        </tr>
+
+                        {# Ajoute le sous-total au total général #}
+                        {% set total = total + subtotal %}
+                    {% endif %}
+                {% endfor %}
+
+                {# Affiche le total général #}
+                <tr>
+                    <td colspan="3"><strong>Total :</strong></td>
+                    <td colspan="2"><strong>{{ total }} €</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            {# Boutons pour vider le panier ou continuer les achats #}
+            <a href="{{ path('vider_panier') }}">Vider le panier</a>
+            <a href="{{ path('catalogue') }}">Continuer vos achats</a>
+        </p>
+    {% endif %}
+{% endblock %}

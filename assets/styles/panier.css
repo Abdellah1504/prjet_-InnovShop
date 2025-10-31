@@ -1,0 +1,40 @@
+.panier {
+    padding: 50px;
+    color: #e0e6f1;
+    background-color: #0a0f1c;
+}
+
+.table-panier {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.table-panier th, .table-panier td {
+    border: 1px solid #00bfff;
+    padding: 12px;
+    text-align: center;
+}
+
+.table-panier th {
+    background-color: #10182a;
+    color: #00bfff;
+}
+
+.panier-total {
+    text-align: right;
+}
+
+.btn-commander {
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-commander:hover {
+    background: linear-gradient(90deg, #00bfff, #1e90ff);
+    transform: scale(1.05);
+}

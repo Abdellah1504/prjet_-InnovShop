@@ -1,3 +1,200 @@
+@import "tailwindcss";
+
+/* ---- STYLE GLOBAL ---- */
 body {
-    background-color: skyblue;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0a0f1c;
+    color: #e0e6f1;
+    margin: 0;
+    padding: 0;
+}
+h1  {
+    font-size: 80px;
+    font-weight: bold;
+    color:#d0d310;
+    text-align: center;
+}
+/* menu    ------------------*/
+nav ul {
+    list-style: none;
+    display:flex;
+  }
+  
+  nav ul li {
+    margin-left: 20px;
+  }
+  
+nav ul li a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 40px;
+  }
+
+/* ---- HERO SECTION ---- */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 50px;
+    background: linear-gradient(135deg, #10182a, #0d1423);
+    border-bottom: 2px solid #00bfff;
+    flex-wrap: wrap;
+}
+
+.hero-left {
+    max-width: 600px;
+}
+
+.hero-left h2 {
+    font-size: 2.5rem;
+    color: #00bfff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+}
+
+.hero-left p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    color: #b3c2d1;
+}
+
+.hero-left .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.hero-left .btn:hover {
+    background: linear-gradient(90deg, #00bfff, #1e90ff);
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.7);
+    transform: scale(1.05);
+}
+
+.hero-right {
+    max-width: 500px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.hero-right .product-thumb {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.3);
+    object-fit: cover;
+}
+
+/* ---- SECTION PRODUITS / CATALOGUE ---- */
+.section, .catalogue-section {
+    padding: 60px 50px;
+}
+
+.section h3, .catalogue-section h3 {
+    text-align: center;
+    color: #00bfff;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+}
+
+/* ---- GRILLE PRODUITS ---- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 produits par ligne */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* ---- CARTE PRODUIT ---- */
+.product {
+    background: linear-gradient(145deg, #10182a, #0d1423);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.4);
+}
+
+.product img {
+    width: 100%;
+    aspect-ratio: 1 / 1;  /* images carrées */
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+}
+
+.product h2, .product h4 {
+    margin: 10px 0 5px 0;
+    color: #00bfff;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(0, 191, 255, 0.3);
+}
+
+.product p {
+    color: #b3c2d1;
+    margin: 5px 0;
+}
+
+.product .price {
+    font-weight: bold;
+    color: #1e90ff;
+    margin-bottom: 15px;
+}
+
+/* ---- BOUTON AJOUT PANIER ---- */
+.btn-panier {
+    display: inline-block;
+    margin: 10px 0 20px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-panier:hover {
+    background: linear-gradient(90deg, #00bfff, #1e90ff);
+    transform: scale(1.05);
+}
+
+/* ---- RESPONSIVE ---- */
+@media screen and (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 60px 30px;
+    }
+
+    .hero-right {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-left h2 {
+        font-size: 2rem;
+    }
 }

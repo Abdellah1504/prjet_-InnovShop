@@ -1,0 +1,79 @@
+/* ---- GRILLE DES PRODUITS ---- */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 produits par ligne */
+    gap: 30px;                             /* espace entre les produits */
+    max-width: 1200px;                     /* largeur max de la grille */
+    margin: 0 auto;                        /* centre la grille */
+    padding: 20px;
+}
+
+/* ---- CARTE PRODUIT ---- */
+.product {
+    background: linear-gradient(145deg, #10182a, #0d1423);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.3);
+}
+
+.product img {
+    width: 100%;
+    aspect-ratio: 1 / 1;  /* image carrée */
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+}
+
+.product h2 {
+    color: #00bfff;
+    margin: 10px 0;
+}
+
+.product p {
+    color: #b3c2d1;
+    margin: 5px 0;
+}
+
+.price {
+    font-weight: bold;
+    color: #1e90ff;
+}
+
+/* ---- BOUTON AJOUT PANIER ---- */
+.btn-panier {
+    display: inline-block;
+    margin: 10px 0 20px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-panier:hover {
+    background: linear-gradient(90deg, #00bfff, #1e90ff);
+    transform: scale(1.05);
+}
+
+/* ---- RESPONSIVE ---- */
+@media screen and (max-width: 1024px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr); /* 2 produits par ligne */
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .products {
+        grid-template-columns: 1fr; /* 1 produit par ligne */
+    }
+}

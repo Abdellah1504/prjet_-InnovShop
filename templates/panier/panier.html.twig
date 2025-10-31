@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier{% endblock %}
+
+{% block body %}
+<h1>🛒 Mon panier</h1>
+
+{% if produits is empty %}
+    <p>Votre panier est vide.</p>
+{% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix unitaire</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in produits %}
+                <tr>
+                    <td>{{ item.produit.nomProduit }}</td>
+                    <td>{{ item.quantite }}</td>
+                    <td>{{ item.produit.prix }} €</td>
+                    <td>{{ item.total }} €</td>
+                    <td>
+                        <a href="{{ path('supprimer_produit_panier', {'id': item.produit.id}) }}" class="btn btn-danger">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Total général : {{ total }} €</h3>
+
+    <a href="{{ path('vider_panier') }}" class="btn btn-warning">🧹 Vider le panier</a>
+{% endif %}
+{% endblock %}

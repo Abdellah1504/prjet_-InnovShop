@@ -4,14 +4,44 @@
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+         
+       {# --- CSS principal depuis public/assets/styles --- #}
+    <link rel="stylesheet" href="{{ asset('assets/styles/app.css') }}">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        {% block stylesheets %}{% endblock %}
+        
+        
     </head>
     <body>
+    <header class="site-header">
+    <div class="Logo">
+         <h1>InnovShop</h1>
+    </div>  <br> <br> <br> <br> <br>
+
+    <nav>
+    <ul>
+        <li><a href="{{ path('home') }}">Accueil</a></li>
+        <li><a href="{{ path('catalogue') }}">Catalogue</a></li>
+        <li><a href="{{ path('app_login') }}">Conexion</a></li>
+         <li><a href="{{ path('app_register') }}">Inscription</a></li>
+        
+        {% set panier = app.session.get('panier', {}) %}
+          {% set count = panier|length %}
+        <li>
+          <a href="{{ path('panier') }}">🛒 Panier ({{ count }})</a>
+         </li>
+    </ul>
+</nav>
+
+     
+</header>
+
+  <main>
         {% block body %}{% endblock %}
-    </body>
+  </main>
+    <footer>
+ <small>© 2025 InnovShop — Tous droits réservés</small>
+</footer>
+   {% block javascripts %}{% endblock %}
+</body>
 </html>
