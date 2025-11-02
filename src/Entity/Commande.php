@@ -37,9 +37,19 @@ class Commande
     #[ORM\ManyToMany(targetEntity: Produit::class, inversedBy: 'produits')]
     private Collection $produits;
 
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $adresseLivraison = null;
+
+    /**
+     * @var Collection<int, LigneCommande>
+     */
+    #[ORM\OneToMany(targetEntity: LigneCommande::class, mappedBy: 'commande')]
+    private Collection $ligneCommandes;
+
     public function __construct()
     {
         $this->produits = new ArrayCollection();
+        $this->ligneCommandes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -133,6 +143,48 @@ public function addProduit(Produit $produit): static
 public function removeProduit(Produit $produit): static
 {
     $this->produits->removeElement($produit);
+
+    return $this;
+}
+
+public function getAdresseLivraison(): ?string
+{
+    return $this->adresseLivraison;
+}
+
+public function setAdresseLivraison(string $adresseLivraison): static
+{
+    $this->adresseLivraison = $adresseLivraison;
+
+    return $this;
+}
+
+/**
+ * @return Collection<int, LigneCommande>
+ */
+public function getLigneCommandes(): Collection
+{
+    return $this->ligneCommandes;
+}
+
+public function addLigneCommande(LigneCommande $ligneCommande): static
+{
+    if (!$this->ligneCommandes->contains($ligneCommande)) {
+        $this->ligneCommandes->add($ligneCommande);
+        $ligneCommande->setCommande($this);
+    }
+
+    return $this;
+}
+
+public function removeLigneCommande(LigneCommande $ligneCommande): static
+{
+    if ($this->ligneCommandes->removeElement($ligneCommande)) {
+        // set the owning side to null (unless already changed)
+        if ($ligneCommande->getCommande() === $this) {
+            $ligneCommande->setCommande(null);
+        }
+    }
 
     return $this;
 }

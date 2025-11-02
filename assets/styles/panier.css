@@ -1,40 +1,106 @@
-.panier {
-    padding: 50px;
-    color: #e0e6f1;
-    background-color: #0a0f1c;
+/* ====== STYLE DU PANIER ====== */
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f6f8fa;
+  color: #333;
+  margin: 0;
+  padding: 0;
 }
 
-.table-panier {
+h1 {
+  text-align: center;
+  color: #222;
+  margin: 30px 0;
+}
+
+table {
+  width: 90%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #007bff;
+  color: white;
+}
+
+th, td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+td img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+tr:hover {
+  background-color: #f2f2f2;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 500;
+  margin: 10px 5px;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+tfoot td {
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  table {
     width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 30px;
-}
+    font-size: 14px;
+  }
 
-.table-panier th, .table-panier td {
-    border: 1px solid #00bfff;
-    padding: 12px;
-    text-align: center;
-}
+  td img {
+    width: 40px;
+    height: 40px;
+  }
 
-.table-panier th {
-    background-color: #10182a;
-    color: #00bfff;
-}
-
-.panier-total {
-    text-align: right;
-}
-
-.btn-commander {
-    background: linear-gradient(90deg, #007bff, #00bfff);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.btn-commander:hover {
-    background: linear-gradient(90deg, #00bfff, #1e90ff);
-    transform: scale(1.05);
+  th, td {
+    padding: 8px;
+  }
 }

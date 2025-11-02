@@ -15,7 +15,7 @@ class SecurityController extends AbstractController
     {
         // Si l'utilisateur est déjà connecté, on peut le rediriger vers /catalogue
         if ($this->getUser()) {
-            return $this->redirectToRoute('panier');
+            return $this->redirectToRoute('catalogue');
         }
 
         // récupérer l’erreur de login s’il y en a

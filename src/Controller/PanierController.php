@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Produit;
+use App\Repository\ProduitRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -12,19 +13,25 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class PanierController extends AbstractController
 {
-     #[Route('/panier', name: 'panier')]
-    public function index(Request $request)
-    {
-        // Récupère le panier depuis la session, ou crée un panier vide si inexistant
-        $panier = $request->getSession()->get('panier', []);
-        $count = array_sum($panier);
+       #[Route('/panier', name: 'panier')]
+    public function index(Request $request, ProduitRepository $produitRepository)
+{
+    // Récupère le panier depuis la session
+    $panier = $request->getSession()->get('panier', []);
 
-        // On peut ici récupérer les entités Produit pour afficher les détails dans Twig
-        // Exemple : $produits = $this->getDoctrine()->getRepository(Produit::class)->findBy(['id' => array_keys($panier)]);
+    // Tableau associatif : id_produit => entité Produit
+    $produitsMap = [];
+    foreach (array_keys($panier) as $idProduit) {
+        $produit = $produitRepository->find($idProduit);
+        if ($produit) {
+            $produitsMap[$idProduit] = $produit;
+        }
+    }
+
 
         return $this->render('panier/index.html.twig', [
             'panier' => $panier,
-              'count' => $count,
+        'produitsMap' => $produitsMap,
         ]);
     }
 

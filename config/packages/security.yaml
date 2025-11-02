@@ -31,7 +31,7 @@ security:
 
             logout:
                 path: app_logout
-                target: /
+                target: app_logout
 
             remember_me:
                 secret: '%kernel.secret%'
@@ -44,7 +44,7 @@ security:
         - { path: ^/login, roles: PUBLIC_ACCESS }
         - { path: ^/register, roles: PUBLIC_ACCESS}
         - { path: ^/catalogue, roles: PUBLIC_ACCESS }     
-        - { path: ^/panier, roles: PUBLIC_ACCESS }
+        - { path: ^/panier, roles: PUBLIC_ACCESS }             
         - { path: ^/home, roles: PUBLIC_ACCESS }
         - { path: ^/$, roles: PUBLIC_ACCESS }        
         

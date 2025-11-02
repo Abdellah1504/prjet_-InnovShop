@@ -32,7 +32,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 20)]
     private array $rôle = []; // tableau de rôles
 
-    #[ORM\Column(length: 40)]
+    #[ORM\Column(length: 250)]
     private ?string $mot_de_passe = null;
 
     #[ORM\Column(length: 20, nullable: true)]

@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('assets/styles/panier.css') }}">
+{% endblock %}
+
+{% block title %}Vérification du panier{% endblock %}
+
+ 
+
+{% block body %}
+<div class="min-h-screen bg-gray-50 py-10 px-4">
+    <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-md p-8">
+        <h1 class="text-3xl font-bold text-blue-600 mb-6 text-center">🛒 Vérifiez votre panier</h1>
+
+        {% if panier is empty %}
+            <p class="text-center text-gray-600 mb-6">Votre panier est vide.</p>
+            <div class="text-center">
+                <a href="{{ path('catalogue') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md">Retour au catalogue</a>
+            </div>
+        {% else %}
+            <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+                <thead class="bg-blue-500 text-white">
+                    <tr>
+                        <th class="px-6 py-3 text-left">Produit</th>
+                        <th class="px-6 py-3 text-center">Quantité</th>
+                        <th class="px-6 py-3 text-center">Prix</th>
+                        <th class="px-6 py-3 text-center">Sous-total</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 bg-white">
+                    {% set total = 0 %}
+                    {% for produit in produits %}
+                        {% set qty = panier[produit.id] %}
+                        {% set subtotal = produit.prix * qty %}
+                        {% set total = total + subtotal %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-800">{{ produit.nomProduit }}</td>
+                            <td class="px-6 py-4 text-center">{{ qty }}</td>
+                            <td class="px-6 py-4 text-center">{{ produit.prix }} €</td>
+                            <td class="px-6 py-4 text-center font-semibold">{{ subtotal }} €</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="bg-gray-100 font-bold">
+                        <td colspan="3" class="px-6 py-4 text-right">Total :</td>
+                        <td class="px-6 py-4 text-blue-600">{{ total }} €</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-8 text-center">
+                <a href="{{ path('commande_livraison') }}" class="btn">Procéder à la livraison</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

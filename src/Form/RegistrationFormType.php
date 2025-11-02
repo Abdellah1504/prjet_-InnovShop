@@ -52,6 +52,17 @@ class RegistrationFormType extends AbstractType
                     ]),
                 ],
             ])
+            ->add('adresse', TextType::class, [
+        'label' => 'Adresse',
+        'required' => true,
+        'attr' => [
+             
+        ]
+    ])
+    ->add('agreeTerms', CheckboxType::class, [
+        'label' => 'Accepter les conditions',
+        'mapped' => false,
+    ])
         ;
     }
 

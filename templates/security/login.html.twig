@@ -1,13 +1,12 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Connexion{% endblock %}
-{% block stylesheets %}
-    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
-{% endblock %}
+ 
+ 
 
 {% block body %}
 <div class="form-container">
-<form method="post">
+<form method="post" action="{{ path('app_login') }}">
     {% if error %}
         <div class="alert alert-danger">
             {{ error.messageKey|trans(error.messageData, 'security') }}
@@ -15,11 +14,10 @@
     {% endif %}
 
     {% if app.user %}
-        <div class="mb-3">
-            Vous êtes connecté(e) en tant que {{ app.user.userIdentifier }},
-            <a href="{{ path('app_logout') }}">Se déconnecter</a>
-        </div>
-    {% endif %}
+    <p>Connecté en tant que {{ app.user.userIdentifier }}</p>
+    <a href="{{ path('app_logout') }}" class="btn">Se déconnecter</a>
+     {% endif %}
+
 
     <h2>Connexion</h2>
 
@@ -49,9 +47,9 @@
     <div class="checkbox ">        
         <input type="checkbox" name="remember-me" id="remember-me" /> Se souvenir de moi
     </div> 
-    <br> <br> <br> <br> <br>
+     
 
-    <button class="btn btn-primary" type="submit">Se connecter</button>
+    <button class="btn" type="submit">Se connecter</button>
 </form>
 </div>
 

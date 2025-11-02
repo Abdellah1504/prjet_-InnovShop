@@ -50,9 +50,16 @@ class Produit
     #[ORM\ManyToMany(targetEntity: Commande::class, mappedBy: 'commandes')]
     private Collection $commandes;
 
+    /**
+     * @var Collection<int, LigneCommande>
+     */
+    #[ORM\OneToMany(targetEntity: LigneCommande::class, mappedBy: 'produit')]
+    private Collection $ligneCommandes;
+
     public function __construct()
     {
         $this->commandes = new ArrayCollection();
+        $this->ligneCommandes = new ArrayCollection();
     }
 
     // ---------------- Getters et Setters ----------------
@@ -92,6 +99,36 @@ class Produit
         if ($this->commandes->removeElement($commande)) {
             $commande->removeProduit($this);
         }
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, LigneCommande>
+     */
+    public function getLigneCommandes(): Collection
+    {
+        return $this->ligneCommandes;
+    }
+
+    public function addLigneCommande(LigneCommande $ligneCommande): static
+    {
+        if (!$this->ligneCommandes->contains($ligneCommande)) {
+            $this->ligneCommandes->add($ligneCommande);
+            $ligneCommande->setProduit($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLigneCommande(LigneCommande $ligneCommande): static
+    {
+        if ($this->ligneCommandes->removeElement($ligneCommande)) {
+            // set the owning side to null (unless already changed)
+            if ($ligneCommande->getProduit() === $this) {
+                $ligneCommande->setProduit(null);
+            }
+        }
+
         return $this;
     }
 }

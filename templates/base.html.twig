@@ -7,6 +7,8 @@
          
        {# --- CSS principal depuis public/assets/styles --- #}
     <link rel="stylesheet" href="{{ asset('assets/styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/styles/form.css') }}">
+               
 
         {% block stylesheets %}{% endblock %}
         
@@ -22,8 +24,15 @@
     <ul>
         <li><a href="{{ path('home') }}">Accueil</a></li>
         <li><a href="{{ path('catalogue') }}">Catalogue</a></li>
-        <li><a href="{{ path('app_login') }}">Conexion</a></li>
-         <li><a href="{{ path('app_register') }}">Inscription</a></li>
+        {% if app.user %}
+                        <li>👋 Bonjour {{ app.user.nom ?? app.user.email }}</li>
+                        <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+          {% else %}
+                        <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                        <li><a href="{{ path('app_register') }}">Inscription</a></li>
+          {% endif %}
+
+       
         
         {% set panier = app.session.get('panier', {}) %}
           {% set count = panier|length %}

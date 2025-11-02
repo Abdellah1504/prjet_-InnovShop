@@ -1,9 +1,13 @@
 {% extends 'base.html.twig' %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('assets/styles/panier.css') }}">
+{% endblock %}
+
 
 {% block title %}Mon panier{% endblock %}
 
 {% block body %}
-    <h1>🛒 Mon panier</h1>
+    <h1> Mon panier</h1>
 
     {# Vérifie si le panier est vide #}
     {% if panier is empty %}
@@ -61,10 +65,16 @@
             </tbody>
         </table>
 
-        <p>
+        <p >
             {# Boutons pour vider le panier ou continuer les achats #}
-            <a href="{{ path('vider_panier') }}">Vider le panier</a>
-            <a href="{{ path('catalogue') }}">Continuer vos achats</a>
+            <a class="btn"href="{{ path('vider_panier') }}">Vider le panier</a>
+            <a class="btn"href="{{ path('catalogue') }}">Continuer vos achats</a>
+        
+        <a href="{{ path('commande_verifier') }}"
+            class="btn">
+             Passer la commande
+        </a>
         </p>
+
     {% endif %}
 {% endblock %}
